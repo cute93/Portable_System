@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>저장장치 등록</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>저장장치 등록</strong>
+  <nav><a href="guide.html">사용설명서</a><a href="admin.html">담당자</a></nav>
+</header>
+
+<main class="narrow">
+  <div id="message" role="status" hidden><span id="message-text"></span></div>
+
+  <section id="view-form">
+    <h1>저장장치를 등록하세요</h1>
+    <p>등록한 내용은 학교 대장에 저장되고 담당자만 볼 수 있습니다. 비밀이나 대외비 자료가 담긴 매체는 등록하지 않습니다.</p>
+    <form id="register-form" class="card" autocomplete="off" hidden>
+    <div class="fields">
+      <label>구분
+        <select name="구분">
+          <option value="휴대용">휴대용 (USB, 외장하드, CD 등)</option>
+          <option value="분리">분리 (PC에서 떼어 낸 디스크)</option>
+          <option value="전산장비">전산장비 (노트북 등)</option>
+        </select>
+      </label>
+      <label>매체 형태<select name="매체형태" required></select></label>
+      <label id="department-field">부서<select name="부서"></select></label>
+      <label>시리얼번호<input name="시리얼번호" maxlength="60"><small id="serial-hint">없으면 비워 두세요.</small></label>
+      <label>취급자<input name="취급자" maxlength="30" required></label>
+      <label><span id="date-label"></span><input name="등록일" type="date" required></label>
+      <label>비고<input name="비고" maxlength="200"><small id="note-hint">학교 물품번호가 있으면 적으세요.</small></label>
+    </div>
+    <button type="submit">등록</button>
+    </form>
+  </section>
+
+  <section id="view-done" hidden>
+    <h1 id="done-title" tabindex="-1">등록했습니다</h1>
+    <div class="card">
+      <strong id="done-number"></strong>
+      <p id="done-text"></p>
+    </div>
+    <button id="again" type="button">하나 더 등록</button>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="register.js"></script>
+</body>
+</html>

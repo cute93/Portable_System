@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>담당자 - 저장장치 관리대장</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>저장장치 관리대장</strong>
+  <nav><a href="guide.html">사용설명서</a><a href="index.html">장비 등록</a></nav>
+</header>
+
+<main>
+  <div id="message" role="status" hidden><span id="message-text"></span></div>
+
+  <section id="view-login">
+    <h1>담당자 확인</h1>
+    <p>장비 목록을 보려면 담당자 비밀번호를 입력하세요.</p>
+    <form id="login-form" class="card login">
+      <label>비밀번호<input id="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">들어가기</button>
+    </form>
+  </section>
+
+  <section id="view-list" hidden>
+    <div class="title-row">
+      <h1>장비 목록</h1>
+      <button id="refresh" type="button" class="secondary">새로고침</button>
+    </div>
+    <div class="list-tools">
+      <label>검색<input id="search" type="search" placeholder="관리번호, 취급자, 매체 형태 등"></label>
+      <span id="device-count" role="status"></span>
+    </div>
+    <div class="card">
+      <p id="device-empty"></p>
+      <div id="device-table" class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">구분</th><th scope="col">관리번호</th><th scope="col">시리얼번호</th><th scope="col">매체 형태</th>
+              <th scope="col">취급자</th><th scope="col">등록일/분리일</th><th scope="col">비고</th><th scope="col">수정</th>
+            </tr>
+          </thead>
+          <tbody id="device-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="device-dialog" aria-labelledby="device-title">
+  <form id="device-form" autocomplete="off">
+    <h2 id="device-title">장비 수정</h2>
+    <div class="fields">
+      <label>구분
+        <select name="구분">
+          <option value="휴대용">휴대용 (USB, 외장하드, CD 등)</option>
+          <option value="분리">분리 (PC에서 떼어 낸 디스크)</option>
+          <option value="전산장비">전산장비 (노트북 등)</option>
+        </select>
+      </label>
+      <label>매체 형태<select name="매체형태" required></select></label>
+      <label id="number-field">관리번호<input name="관리번호" maxlength="60"></label>
+      <label>시리얼번호<input name="시리얼번호" maxlength="60"></label>
+      <label>취급자<input name="취급자" maxlength="30" required></label>
+      <label><span id="date-label"></span><input name="등록일" type="date" required></label>
+      <label>비고<input name="비고" maxlength="200"></label>
+    </div>
+    <div class="actions">
+      <button type="submit">저장</button>
+      <button id="cancel" type="button" class="secondary">취소</button>
+      <button id="reload" type="button" class="secondary" hidden>내 변경을 버리고 최신 내용 불러오기</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
